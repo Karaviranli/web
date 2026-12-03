@@ -56,7 +56,8 @@ function cloudTexture() {
 
 export function createScene(canvas, { onProgress, reducedMotion }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  let ratio = Math.min(devicePixelRatio, 1.5);
+  renderer.setPixelRatio(ratio);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
 
@@ -216,7 +217,7 @@ export function createScene(canvas, { onProgress, reducedMotion }) {
       await new Promise((resolve) => setTimeout(resolve, 0));
     }
   }
-  const ready = build();
+  const ready = build().then(warmUp);
 
   /* roket alevi: o an öndeki rokete takılır */
   const flameTex = radialTexture([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(255,196,107,.85)'], [0.6, 'rgba(255,90,40,.25)'], [1, 'rgba(255,60,30,0)']]);
@@ -231,7 +232,42 @@ export function createScene(canvas, { onProgress, reducedMotion }) {
     return s;
   });
   const engineLight = new THREE.PointLight(0xff8a3c, 0, 30);
-  fire.add(engineLight);
+  scene.add(engineLight);
+
+  /* ön ısıtma: gölgelendirici derleme ve GPU'ya yükleme kaydırırken değil,
+     yükleme ekranının arkasında yapılsın */
+  function warmUp() {
+    const saved = [];
+    scene.traverse((o) => {
+      saved.push([o, o.visible, o.frustumCulled]);
+      o.visible = true;
+      o.frustumCulled = false;
+    });
+    camera.position.copy(STATES.hero.cam);
+    camera.lookAt(STATES.hero.look);
+    const blueprint = (on) => solids.forEach((s) => { s.material.transparent = on || s.transparent; s.material.needsUpdate = true; });
+    blueprint(true);
+    renderer.render(scene, camera);
+    blueprint(false);
+    renderer.render(scene, camera);
+    saved.forEach(([o, visible, culled]) => { o.visible = visible; o.frustumCulled = culled; });
+  }
+
+  /* akıcılık: kare hızı düşük kalırsa çözünürlüğü kademeli azalt */
+  let slowTime = 0, slowFrames = 0, age = 0;
+  function adapt(dt) {
+    age += dt;
+    if (age < 3 || ratio <= 1) return;
+    slowTime += dt;
+    slowFrames += 1;
+    if (slowTime < 2) return;
+    if (slowTime / slowFrames > 0.024) {
+      ratio = Math.max(1, ratio - 0.25);
+      renderer.setPixelRatio(ratio);
+      renderer.setSize(width, height, false);
+    }
+    slowTime = slowFrames = 0;
+  }
 
   /* durum karışımı */
   const current = { ...STATES.hero, cam: STATES.hero.cam.clone(), look: STATES.hero.look.clone() };
@@ -277,6 +313,7 @@ export function createScene(canvas, { onProgress, reducedMotion }) {
   let travel = 0;
 
   function frame(time, dt) {
+    adapt(dt);
     const k = reducedMotion ? 1 : 1 - Math.exp(-dt * 4);
     current.cam.lerp(target.cam, k);
     current.look.lerp(target.look, k);
@@ -364,11 +401,12 @@ export function createScene(canvas, { onProgress, reducedMotion }) {
     });
 
     fire.visible = !!lead;
+    engineLight.intensity = 0;
     if (lead) {
       const power = current[lead.name];
       lead.rig.updateMatrix();
       fire.matrix.copy(lead.rig.matrix);
-      engineLight.position.y = lead.nozzle - 0.8;
+      engineLight.position.set(0, lead.nozzle - 0.8, 0).applyMatrix4(lead.rig.matrix);
       engineLight.intensity = power * (60 + Math.sin(t * 40) * 14);
       flames.forEach((f) => {
         const d = f.userData;
