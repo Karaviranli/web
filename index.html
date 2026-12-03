@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İkarus Havacılık ve AR-GE Takımı</title>
+  <meta name="description" content="Samsun Üniversitesi İkarus Havacılık ve AR-GE Takımı: insansız hava araçları, roket ve havacılık teknolojileri.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="./assets/favicon-BH9UUoks.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-DKRpp0ic.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BPtyP9nu.css">
+</head>
+<body>
+  <div id="loader" role="status" aria-label="Yükleniyor">
+    <img src="./assets/Logo-Dk9C6aKl.png" alt="">
+    <div class="loader-bar"><i></i></div>
+    <span class="loader-pct">0%</span>
+  </div>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <header class="nav">
+    <a class="brand" href="#hero" aria-label="İkarus ana sayfa">
+      <img src="./assets/Logo-Dk9C6aKl.png" alt="">
+      <span class="wordmark">IKARUS</span>
+    </a>
+    <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+    <nav class="menu">
+      <a href="#about">Hakkımızda</a>
+      <a href="#projects">Projeler</a>
+      <a href="#news">Haberler</a>
+      <a href="#partners">Referanslar</a>
+      <a href="#contact" class="menu-cta">Bize Ulaş</a>
+    </nav>
+  </header>
+
+  <div class="hud" aria-hidden="true">
+    <div><small>İRTİFA</small><b id="hud-alt">0120</b><small>m</small></div>
+    <div><small>HIZ</small><b id="hud-spd">086</b><small>km/s</small></div>
+    <div><small>YÖN</small><b id="hud-hdg">041</b><small>°</small></div>
+  </div>
+
+  <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><span>HEDEF KİLİTLENDİ</span></div>
+
+  <main>
+    <section id="hero" class="hero" data-state="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Samsun Üniversitesi · Havacılık ve AR-GE Takımı</p>
+        <h1 class="hero-title" aria-label="IKARUS"><span>I</span><span>K</span><span>A</span><span>R</span><span>U</span><span>S</span></h1>
+        <p class="lead">Havacılık ve teknoloji alanında yenilikçi projeler geliştirmek için bir araya gelen bir topluluk.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">Projeleri Keşfet <em>→</em></a>
+          <a class="btn" href="#about">Biz Kimiz?</a>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#about"><span></span>Kaydır</a>
+    </section>
+
+    <section id="about" class="section about" data-state="about">
+      <div class="wrap">
+        <div class="about-head" data-reveal>
+          <p class="kicker">01 / Biz Kimiz</p>
+          <h2>Gökyüzüne <span class="grad">birlikte</span> tasarlıyoruz.</h2>
+          <p>Teknoloji ve AR-GE alanında yenilikçi projeler geliştiriyoruz. Amacımız, havacılık ve teknoloji dünyasında önemli adımlar atarak yeni projeler üretmek ve paylaşmak.</p>
+          <p class="typed">İkarus <span id="typed">teknolojidir.</span></p>
+        </div>
+        <div class="cards">
+          <article class="card" data-reveal data-tilt><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM8AAADOCAYAAACZ3Vb6AAAACXBIWXMAAC4jAAAuIwF4pT92AAAFZklEQVR4nO3dYZqiOBiFUexn9r9l5k87o9V2FVwgJF/OWYCC5DUUROqxrutC5MwP7nHia9HIP3dvwICu+LZ5fU0hDeLX3RswmBbT9NrofThIPNu1HtAC6px4+iagjomnfwLqlHggJJ4xmH06JJ7t7r6ELKDOiGefuwOiI+LZ77GIiMUKgyPOCMip2MDMPPfaO4uJrSPigZB4ICQeCIkHQuKBkHggJB4IiQdC4oGQeCAkHgiJB0JWVWcqPGftuQ+jbv/txLPPp1XNIw3C0be/K07bztP7zwV+2r7et7874tluhsE1wz6eRjznMvgmIp5tRMEfxDMH8V9APBASD4TEAyHxQEg8EBIPhMQDIfFASDwQEg+ExDMHv9W5gHggJB4IiQdC4oGQeCAkHgiJ53xX/2ozeX2/JL3AY11Lfq4ld2pQZe8xVXvooWj6U/ahipVO24TTt3LHp1I80JR4aKnU7FMlnlIHhTFUiQeaEw+ExAMh8UBIPBCqtsJgi3J3ujsw5dVOMw+ExMMZppzNxQMh8UBIPJzBBQNgO/FASDwQEg+ExAOhGZfnnGHP1aWjNxDTK1lT3rhsSTz7jPTMtOR9BbfDXfGMdl9gtO1Nrcv1AV31WV6x3V+39e09Wv/Nsy7zDMRRjXp8zh5bn17r7T1cMKCaMwL66TXWZWkbz8jfaLOZcZ93M/PAu81fHOKBzCoeCIkHQi3jcQOOFpqNs9Y3SR9L7Ss5vX9BVP7sl6Xx53/HCoPnDlY/kLRzy5fWnWvbztxhIY6j99l5MxcMIFQlnh6+zXrYhrtMue9V4uFeU542iwdC4oGQeCAkHgiJB0LigcxDPBASD/xv1/2qKvFMeZNuUL0eq93blSwM7XXnGUeJMbQ1nhI7y2Wq/07ro5/ime4DgQ0ey/L3eEQDn/23grzKBYMezPyFM+W+f4pnyg8CNvj2Qe/Cgc/++MGf0zb42cdfyr5eMDDrwLtvf17+nHmEA+9+fC6Df6vIXe5+ft/hh5YciaenJ6aYOcfxddz0NI52SeIZdmfhTFWutgma5vbGY5DCb1VmHmhOPBASD4TEAyHxnGfmiylT7vuvxQ1GjptyDJl5ICQeCFWJZ8rThkGVOVZ3rqou8yH+ti6T/uEcOPvYT/PfsKtF8+pTQEf298igqPw5f/W6r81Cah3PDAf0zH2c4fM6W7MzgJZ/8xgIlPJrcZ4OkSpX2+BVk7Mc8VBRd3/zOL2bh2O9wTOeFh+WA0IprzPPd4P7rIE/YkAjbvMRI+/vY7nxPk/LGWikS9dT/vOmgUyzwuDpzB1uMbBHjH6PVgNw5JntTZUnhracGcocfI5xqRpCVeKpeipFx6rE41SK5qrEA82JB0LigZB4ICQeCIkHQuKBkHggVGVt254VBlYjcIoqM48VBjRXJR5oTjwQEg+ExAMh8UBIPBCqFI/L1f0rdYwqxbMsxQ5OMeWOTZUVBq+qPyJqNOWieaoYz9Ndz4VL3vfq19/zHmUH+9mqnbZBM+KBkHggJB4IiacP/kgfkHggJB4IiQdC4oGQeCAkHgiJB0LigZB4ICSe8fidUifEMx5LeTohHgiJZzxO2zohnm16OlXqaVumJp7ttgzaq58vQEfEM48r45+SePb5bnCNMPBG3/6uVH701FVGH2Rfn2s3+v7cRjzzEs1BTtsgJB4IiQdC4oGQeCAkHgiJB0LigZB4ICSePuy5228FdifEAyHxQEg8Y1oXp2+3s6p6bGcEZHV1yMzTj7sGsVksJB6eBLSTePriFGog4uGV2WcH8fTH7DMI8fRJQAMQT7/uCEi0O4inbwZzx8TTv8fSJiKh7mSFwTg+De6jV8cEc8C/L0mL0T6jyR0AAAAASUVORK5CYII=" alt=""><h3>Teknoloji</h3><p>Havacılıktaki güncel gelişmeleri takip ediyor, projelerimize taşıyoruz.</p></article>
+          <article class="card" data-reveal data-tilt><img src="data:image/png;base64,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" alt=""><h3>Geliştirme</h3><p>Yazılım, elektronik ve mekanik tasarımı aynı masada buluşturuyoruz.</p></article>
+          <article class="card" data-reveal data-tilt><img src="data:image/png;base64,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" alt=""><h3>Sosyallik</h3><p>Etkinlikler, tanışma toplantıları ve çalıştaylarla büyüyen bir aileyiz.</p></article>
+          <article class="card" data-reveal data-tilt><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALIAAADNCAYAAAAc/ip8AAAACXBIWXMAAC4jAAAuIwF4pT92AAAFymlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4yLWMwMDAgMTE2LmRlZTNhNzcsIDIwMjIvMDkvMDEtMTM6NTc6MDggICAgICAgICI+IDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+IDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bXA6Q3JlYXRvclRvb2w9IkFkb2JlIFBob3Rvc2hvcCAyMy41IChXaW5kb3dzKSIgeG1wOkNyZWF0ZURhdGU9IjIwMjQtMDktMTBUMTI6MjQ6NDgrMDM6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDI0LTEwLTA5VDE1OjI1OjIxKzAzOjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDI0LTEwLTA5VDE1OjI1OjIxKzAzOjAwIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpjYzhmYTVjMy1jNjU2LTRmNDktYWY1NS01MGE5ZTI3NzAzMGUiIHhtcE1NOkRvY3VtZW50SUQ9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" alt=""><h3>Üretim</h3><p>Fikirleri atölyede prototipe, prototipi uçan sisteme dönüştürüyoruz.</p></article>
+          <article class="card" data-reveal data-tilt><img src="data:image/png;base64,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" alt=""><h3>Kalite</h3><p>Test ediyor, ölçüyor ve her denemeden öğrenerek iyileştiriyoruz.</p></article>
+          <article class="card" data-reveal data-tilt><img src="data:image/png;base64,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" alt=""><h3>Güven</h3><p>Üniversitemizi yarışmalarda ve uluslararası etkinliklerde temsil ediyoruz.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <div id="projects">
+      <section class="project" data-state="combat">
+        <div class="panel" data-reveal>
+          <p class="kicker">02 / Projeler · 1</p>
+          <h2>Savaşan <span class="grad">İHA</span></h2>
+          <p>Hedefi algılayan, takip eden ve kilitlenen otonom insansız hava aracı. Görüntü işleme, uçuş kontrol yazılımı ve yer istasyonu üzerine çalışıyoruz.</p>
+          <ul class="tags"><li>Görüntü İşleme</li><li>Otonom Uçuş</li><li>Yer İstasyonu</li></ul>
+        </div>
+      </section>
+      <section class="project right" data-state="wing">
+        <div class="panel" data-reveal>
+          <p class="kicker">02 / Projeler · 2</p>
+          <h2>Sabit Kanat <span class="grad">İHA</span></h2>
+          <p>Aerodinamik tasarımdan yapısal analize, üretimden uçuş denemelerine uzanan sabit kanatlı platform geliştirme çalışmaları.</p>
+          <ul class="tags"><li>Aerodinamik</li><li>Kompozit</li><li>Uçuş Testi</li></ul>
+        </div>
+      </section>
+      <section class="project" data-state="drone">
+        <div class="panel" data-reveal>
+          <p class="kicker">02 / Projeler · 3</p>
+          <h2>Avcı <span class="grad">Drone</span></h2>
+          <p>Çevik döner kanatlı platformlarda hızlı tepki, hassas kontrol ve otonom görev yetenekleri geliştiriyoruz.</p>
+          <ul class="tags"><li>Döner Kanat</li><li>Kontrol</li><li>Gömülü Sistem</li></ul>
+        </div>
+      </section>
+      <section class="project right" data-state="rocket">
+        <div class="panel" data-reveal>
+          <p class="kicker">02 / Projeler · 4</p>
+          <h2>İkarus <span class="grad warm">R-7</span></h2>
+          <p>Roket takımımız; gövde, aviyonik ve kurtarma sistemlerini kendi içinde tasarlayarak irtifayı hedefliyor.</p>
+          <ul class="tags"><li>İtki</li><li>Aviyonik</li><li>Kurtarma</li></ul>
+        </div>
+      </section>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>HER ŞEY <b class="wordmark">IKARUS</b>'LA BAŞLAR ✦ </span><span>HER ŞEY <b class="wordmark">IKARUS</b>'LA BAŞLAR ✦ </span><span>HER ŞEY <b class="wordmark">IKARUS</b>'LA BAŞLAR ✦ </span><span>HER ŞEY <b class="wordmark">IKARUS</b>'LA BAŞLAR ✦ </span>
+      </div>
+    </div>
+
+    <section id="news" class="section news" data-state="cruise">
+      <div class="wrap">
+        <header data-reveal>
+          <p class="kicker">03 / Haberler</p>
+          <h2><span class="grad">İkarus'tan</span> haberdar olun.</h2>
+        </header>
+        <div class="news-grid">
+          <article class="news-card feature" data-reveal data-tilt>
+            <figure><img src="./assets/ikarus-adana-teknofest-CWnJpszs.jpeg" alt="İkarus ekibi Teknofest Adana'da" loading="lazy"></figure>
+            <div>
+              <span class="badge">Birincilik</span>
+              <h3>Türkiye Birincisi: İKARUS</h3>
+              <p>TÜBİTAK 2242 Üniversite Öğrencileri Araştırma Proje Yarışmaları'nın Savunma, Uzay ve Havacılık kategorisinde kazandığımız birincilik ödülünü Teknofest Adana'da Sn. Cumhurbaşkanımızdan aldık. Şampiyonlar Ligi'ndeki eğitim ve seminerlere katıldık.</p>
+            </div>
+          </article>
+          <article class="news-card" data-reveal data-tilt>
+            <figure><img src="./assets/portekiz-Cucm_RoE.jpeg" alt="İkarus ekibi Portekiz'de" loading="lazy"></figure>
+            <div>
+              <span class="badge">Uluslararası</span>
+              <h3>Airbus Yarışması İçin Portekiz</h3>
+              <p>Lizbon'da düzenlenen Airbus Sloshing Roket Etkinliği'ne katıldık; Avrupa'daki havacılık temsilcileriyle ortak konsorsiyum üzerine çalıştay yaptık.</p>
+            </div>
+          </article>
+          <article class="news-card" data-reveal data-tilt>
+            <figure><img src="./assets/cubesat-CMa5Rhoy.jpeg" alt="CubeSat Vision çalıştayı" loading="lazy"></figure>
+            <div>
+              <span class="badge">Uzay</span>
+              <h3>CubeSat Vision Defence Workshop</h3>
+              <p>CubeSat Vision tarafından düzenlenen "CubesatVision Exclusive Defence Workshop" etkinliğine davetli olarak katıldık.</p>
+            </div>
+          </article>
+          <article class="news-card wide" data-reveal data-tilt>
+            <figure><img src="./assets/ikarus-yeni-uyeler-BHzUOKN9.jpeg" alt="Yeni üyelerle tanışma toplantısı" loading="lazy"></figure>
+            <div>
+              <span class="badge">Topluluk</span>
+              <h3>Yeni Üyelerle Tanışma Etkinliği</h3>
+              <p>Geleneksel tanışma toplantımızı gerçekleştirdik. İKARUS ailesine katılan tüm yeni arkadaşlarımızla başarılı bir yıl diliyoruz.</p>
+            </div>
+          </article>
+        </div>
+        <p class="more" data-reveal><a class="btn" href="https://www.instagram.com/ikarusuav/" target="_blank" rel="noopener">Instagram'da @ikarusuav <em>↗</em></a></p>
+      </div>
+    </section>
+
+    <section id="partners" class="section partners">
+      <p class="kicker center" data-reveal>04 / Referanslar</p>
+      <div class="logos" data-reveal>
+        <a href="https://www.roketsan.com.tr" target="_blank" rel="noopener"><img src="./assets/logo1-CkQwGlUn.png" alt="Roketsan"></a>
+        <a href="https://t3vakfi.org" target="_blank" rel="noopener"><img src="./assets/logo2-CWUydvf5.png" alt="Türkiye Teknoloji Takımı"></a>
+        <a href="https://samsun.edu.tr/" target="_blank" rel="noopener"><img src="./assets/logo3-BnLIFc-B.png" alt="Samsun Üniversitesi"></a>
+        <a href="https://baykartech.com" target="_blank" rel="noopener"><img src="./assets/baykar-B1hMZbsl.png" alt="Baykar"></a>
+        <a href="https://tubitak.gov.tr/tr" target="_blank" rel="noopener"><img src="./assets/logo5-BgSn7WMg.png" alt="TÜBİTAK"></a>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="wrap contact-grid">
+        <div data-reveal>
+          <p class="kicker">05 / İletişim</p>
+          <h2>Sıradaki uçuşa <span class="grad">sen de katıl.</span></h2>
+          <p>Takıma katılmak, sponsor olmak ya da birlikte proje geliştirmek için bize yazın.</p>
+          <dl>
+            <dt>E-posta</dt><dd><a href="mailto:info@ikarusarge.com.tr">info@ikarusarge.com.tr</a></dd>
+            <dt>Adres</dt><dd>Samsun Üniversitesi Özdemir Bayraktar Havacılık ve Uzay Bilimleri Fakültesi, Samsun, Türkiye</dd>
+          </dl>
+        </div>
+        <form id="contact-form" data-reveal>
+          <label>Adınız<input name="name" required autocomplete="name"></label>
+          <label>E-posta<input type="email" name="email" required autocomplete="email"></label>
+          <label>Mesajınız<textarea name="message" rows="5" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Gönder <em>→</em></button>
+          <small>Gönder'e bastığınızda e-posta uygulamanız açılır.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-word wordmark">IKARUS</div>
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> İkarus Ar-Ge</span>
+      <a href="login.html">Üye Girişi</a>
+      <a href="https://www.instagram.com/ikarusuav/" target="_blank" rel="noopener">Instagram</a>
+      <span>Designed by Sorsu</span>
+    </div>
+  </footer>
+
+</body>
+</html>
