@@ -1,227 +1,213 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <title>İkarus</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet"> 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">   
-    <link rel="icon" href="Source/favicon.png" type="image/png">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İkarus Havacılık ve AR-GE Takımı</title>
+  <meta name="description" content="Samsun Üniversitesi İkarus Havacılık ve AR-GE Takımı: insansız hava araçları, roket ve havacılık teknolojileri.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="Source/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="loading-screen">
-        <div class="logo-container">
-            <img src="Source/Logo.png" alt="Logo" id="logo">            
+  <div id="loader" role="status" aria-label="Yükleniyor">
+    <img src="Source/Logo.png" alt="">
+    <div class="loader-bar"><i></i></div>
+    <span class="loader-pct">0%</span>
+  </div>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <header class="nav">
+    <a class="brand" href="#hero" aria-label="İkarus ana sayfa">
+      <img src="Source/Logo.png" alt="">
+      <span class="wordmark">IKARUS</span>
+    </a>
+    <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+    <nav class="menu">
+      <a href="#about">Hakkımızda</a>
+      <a href="#projects">Projeler</a>
+      <a href="#news">Haberler</a>
+      <a href="#partners">Referanslar</a>
+      <a href="#contact" class="menu-cta">Bize Ulaş</a>
+    </nav>
+  </header>
+
+  <div class="hud" aria-hidden="true">
+    <div><small>İRTİFA</small><b id="hud-alt">0120</b><small>m</small></div>
+    <div><small>HIZ</small><b id="hud-spd">086</b><small>km/s</small></div>
+    <div><small>YÖN</small><b id="hud-hdg">041</b><small>°</small></div>
+  </div>
+
+  <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><span>HEDEF KİLİTLENDİ</span></div>
+
+  <main>
+    <section id="hero" class="hero" data-state="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Samsun Üniversitesi · Havacılık ve AR-GE Takımı</p>
+        <h1 class="hero-title" aria-label="IKARUS"><span>I</span><span>K</span><span>A</span><span>R</span><span>U</span><span>S</span></h1>
+        <p class="lead">Havacılık ve teknoloji alanında yenilikçi projeler geliştirmek için bir araya gelen bir topluluk.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">Projeleri Keşfet <em>→</em></a>
+          <a class="btn" href="#about">Biz Kimiz?</a>
         </div>
+      </div>
+      <a class="scroll-hint" href="#about"><span></span>Kaydır</a>
+    </section>
+
+    <section id="about" class="section about" data-state="about">
+      <div class="wrap">
+        <div class="about-head" data-reveal>
+          <p class="kicker">01 / Biz Kimiz</p>
+          <h2>Gökyüzüne <span class="grad">birlikte</span> tasarlıyoruz.</h2>
+          <p>Teknoloji ve AR-GE alanında yenilikçi projeler geliştiriyoruz. Amacımız, havacılık ve teknoloji dünyasında önemli adımlar atarak yeni projeler üretmek ve paylaşmak.</p>
+          <p class="typed">İkarus <span id="typed">teknolojidir.</span></p>
+        </div>
+        <div class="cards">
+          <article class="card" data-reveal data-tilt><img src="Source/Icons/tech.png" alt=""><h3>Teknoloji</h3><p>Havacılıktaki güncel gelişmeleri takip ediyor, projelerimize taşıyoruz.</p></article>
+          <article class="card" data-reveal data-tilt><img src="Source/Icons/develop.png" alt=""><h3>Geliştirme</h3><p>Yazılım, elektronik ve mekanik tasarımı aynı masada buluşturuyoruz.</p></article>
+          <article class="card" data-reveal data-tilt><img src="Source/Icons/aktivite.png" alt=""><h3>Sosyallik</h3><p>Etkinlikler, tanışma toplantıları ve çalıştaylarla büyüyen bir aileyiz.</p></article>
+          <article class="card" data-reveal data-tilt><img src="Source/Icons/modem.png" alt=""><h3>Üretim</h3><p>Fikirleri atölyede prototipe, prototipi uçan sisteme dönüştürüyoruz.</p></article>
+          <article class="card" data-reveal data-tilt><img src="Source/Icons/security.png" alt=""><h3>Kalite</h3><p>Test ediyor, ölçüyor ve her denemeden öğrenerek iyileştiriyoruz.</p></article>
+          <article class="card" data-reveal data-tilt><img src="Source/Icons/trustfull.png" alt=""><h3>Güven</h3><p>Üniversitemizi yarışmalarda ve uluslararası etkinliklerde temsil ediyoruz.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <div id="projects">
+      <section class="project" data-state="combat">
+        <div class="panel" data-reveal>
+          <p class="kicker">02 / Projeler · 1</p>
+          <h2>Savaşan <span class="grad">İHA</span></h2>
+          <p>Hedefi algılayan, takip eden ve kilitlenen otonom insansız hava aracı. Görüntü işleme, uçuş kontrol yazılımı ve yer istasyonu üzerine çalışıyoruz.</p>
+          <ul class="tags"><li>Görüntü İşleme</li><li>Otonom Uçuş</li><li>Yer İstasyonu</li></ul>
+        </div>
+      </section>
+      <section class="project right" data-state="wing">
+        <div class="panel" data-reveal>
+          <p class="kicker">02 / Projeler · 2</p>
+          <h2>Sabit Kanat <span class="grad">İHA</span></h2>
+          <p>Aerodinamik tasarımdan yapısal analize, üretimden uçuş denemelerine uzanan sabit kanatlı platform geliştirme çalışmaları.</p>
+          <ul class="tags"><li>Aerodinamik</li><li>Kompozit</li><li>Uçuş Testi</li></ul>
+        </div>
+      </section>
+      <section class="project" data-state="drone">
+        <div class="panel" data-reveal>
+          <p class="kicker">02 / Projeler · 3</p>
+          <h2>Avcı <span class="grad">Drone</span></h2>
+          <p>Çevik döner kanatlı platformlarda hızlı tepki, hassas kontrol ve otonom görev yetenekleri geliştiriyoruz.</p>
+          <ul class="tags"><li>Döner Kanat</li><li>Kontrol</li><li>Gömülü Sistem</li></ul>
+        </div>
+      </section>
+      <section class="project right" data-state="rocket">
+        <div class="panel" data-reveal>
+          <p class="kicker">02 / Projeler · 4</p>
+          <h2>İkarus <span class="grad warm">R-7</span></h2>
+          <p>Roket takımımız; gövde, aviyonik ve kurtarma sistemlerini kendi içinde tasarlayarak irtifayı hedefliyor.</p>
+          <ul class="tags"><li>İtki</li><li>Aviyonik</li><li>Kurtarma</li></ul>
+        </div>
+      </section>
     </div>
-    <div id="fullPage">
-        <div id="section1">
-        <header id="navbar">
-            <div> <a href="index.html"><img src="Source/Logo.png" class="logo" alt="İkarus Logo"></a></div>
-            <div class="menu">
-                <a href="#section2" class="hakkinda">Hakkında</a>
-                <a href="#section3" class="calisma">Çalışmalarımız </a>                
-                <a href="#section5" class="Haberler">Haberler</a>
-            </div>
-            <div class="right">
-                <div><button class="language"><img src="Source/world-icon.png" class="world-icon" alt="language">English</button> </div>
-                <div><a href="login.html"><img src="Source/user-icon.png" class="user-icon" alt="Üyelik"> </a></div>                        
-            </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>HER ŞEY <b class="wordmark">IKARUS</b>'LA BAŞLAR ✦ </span><span>HER ŞEY <b class="wordmark">IKARUS</b>'LA BAŞLAR ✦ </span><span>HER ŞEY <b class="wordmark">IKARUS</b>'LA BAŞLAR ✦ </span><span>HER ŞEY <b class="wordmark">IKARUS</b>'LA BAŞLAR ✦ </span>
+      </div>
+    </div>
+
+    <section id="news" class="section news" data-state="cruise">
+      <div class="wrap">
+        <header data-reveal>
+          <p class="kicker">03 / Haberler</p>
+          <h2><span class="grad">İkarus'tan</span> haberdar olun.</h2>
         </header>
-
-        <section class="hero">
-
-            <video autoplay muted loop id="backgroundVideo">
-                <source src="Source/video.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-
-        <div class="content">
-            <h1>IKARUS</h1>
-            <p>İkarus Havacılık ve AR-GE Takımı, havacılık ve teknoloji alanında yenilikçi projeler geliştirmek için bir araya gelen bir topluluktur.</p>
-            <button onclick="window.location.href = '#section2';" class="cta">Devam Et &#8594; </button>
-        </div>
-        </section>
-        <div class="scroll-arrow">
-            <div class="scrollme" id="scrollArrow" >
-                <svg width="30px" height="20px" aria-label="more content below">
-                    <path stroke="#ffffff" stroke-width="2px" d="M2.000,5.000 L15.000,18.000 L28.000,5.000 "></path>
-                </svg>
+        <div class="news-grid">
+          <article class="news-card feature" data-reveal data-tilt>
+            <figure><img src="Source/haberler/ikarus-adana-teknofest.jpeg" alt="İkarus ekibi Teknofest Adana'da" loading="lazy"></figure>
+            <div>
+              <span class="badge">Birincilik</span>
+              <h3>Türkiye Birincisi: İKARUS</h3>
+              <p>TÜBİTAK 2242 Üniversite Öğrencileri Araştırma Proje Yarışmaları'nın Savunma, Uzay ve Havacılık kategorisinde kazandığımız birincilik ödülünü Teknofest Adana'da Sn. Cumhurbaşkanımızdan aldık. Şampiyonlar Ligi'ndeki eğitim ve seminerlere katıldık.</p>
             </div>
-        </div>
-        </div>
-        <div id="section2">
-            <div class="container">
-                <!-- Sol Bölme -->
-                <div class="Section2-left">
-                    <h1>Biz Kimiz?</h1>
-                    <p>Biz, teknoloji ve AR-GE alanında yenilikçi projeler geliştirmek için bir araya gelen bir topluluğuz. Amacımız, havacılık ve teknoloji dünyasında önemli adımlar atarak yeni projeler üretmek ve paylaşmaktır.</p>
-                        <div>
-                            <h4 class="degisken-yazi">
-                              <span class="sabit"> Ikarus,</span>
-                              <span class="degisken"></span>
-                            </h4>
-                          </div>                  
-                </div>
-                <div class="Section2-right">
-                    <div class="divide">
-                        <div class="item">
-                            <div class="icon"><img src="Source/Icons/tech.png" alt="Konu 1 İkonu"></div>
-                            <div class="content">
-                                <h2 class="title">Teknoloji</h2>
-                                <p class="description">Teknoloji ile ilgili en son gelişmeler ve yenilikler hakkında bilgi verilir.</p>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="icon"><img src="Source/Icons/develop.png" alt="Konu 2 İkonu"></div>
-                            <div class="content">
-                                <h2 class="title">Geliştirici</h2>
-                                <p class="description">Yazılım ve uygulama geliştirme süreçleri ile ilgili bilgiler ve ipuçları.</p>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="icon"><img src="Source/Icons/aktivite.png" alt="Konu 3 İkonu"></div>
-                            <div class="content">
-                                <h2 class="title">Sosyal</h2>
-                                <p class="description">Topluluk etkinlikleri ve sosyal etkileşimlerle ilgili bilgiler.</p>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="icon"><img src="Source/Icons/modem.png" alt="Konu 4 İkonu"></div>
-                            <div class="content">
-                                <h2 class="title">Malzeme</h2>
-                                <p class="description">Bu konu hakkında detaylı açıklamalar ve bilgiler.</p>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="icon"><img src="Source/Icons/security.png" alt="Konu 5 İkonu"></div>
-                            <div class="content">
-                                <h2 class="title">Kalite</h2>
-                                <p class="description">Kalite yönetimi ve standartları hakkında bilgiler.</p>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="icon"><img src="Source/Icons/trustfull.png" alt="Konu 6 İkonu"></div>
-                            <div class="content">
-                                <h2 class="title">Tanınır</h2>
-                                <p class="description">Güvenilirlik ve tanınma ile ilgili bilgiler.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
+          </article>
+          <article class="news-card" data-reveal data-tilt>
+            <figure><img src="Source/haberler/portekiz.jpeg" alt="İkarus ekibi Portekiz'de" loading="lazy"></figure>
+            <div>
+              <span class="badge">Uluslararası</span>
+              <h3>Airbus Yarışması İçin Portekiz</h3>
+              <p>Lizbon'da düzenlenen Airbus Sloshing Roket Etkinliği'ne katıldık; Avrupa'daki havacılık temsilcileriyle ortak konsorsiyum üzerine çalıştay yaptık.</p>
             </div>
-            
-        </div>
-        <div id="section3" >
-            <canvas
-            class="info"
-            id="demo_video1"
-          ></canvas>
-          
-        </div>
-
-
-         <div id="section4">
-            <div class="banner">
-                <h1>Her şey <span style="  font-size: 72px; margin-bottom: 20px; color: whitesmoke;font-family: 'Azonix-Regular';">IKARUS</span>'la başlar.</h1>
-                <p>Diğer çalışmalarıda inceleyin.</p>
-                <button>Devam Et &#8594;</button>
+          </article>
+          <article class="news-card" data-reveal data-tilt>
+            <figure><img src="Source/haberler/cubesat.jpeg" alt="CubeSat Vision çalıştayı" loading="lazy"></figure>
+            <div>
+              <span class="badge">Uzay</span>
+              <h3>CubeSat Vision Defence Workshop</h3>
+              <p>CubeSat Vision tarafından düzenlenen "CubesatVision Exclusive Defence Workshop" etkinliğine davetli olarak katıldık.</p>
             </div>
-            <section class="Referanslar">
-                <h3 class="references-title"> Referanslar</h3>
-                <div class="references-container">
-                    <!-- Logolar buraya gelecek -->
-                    <img src="Source/References/logo1.png" alt="Logo 1" class="reference-logo" onclick="window.location.href='https://www.roketsan.com.tr';">
-                    <img src="Source/References/logo2.png" alt="Logo 2" class="reference-logo" onclick="window.location.href='https://t3vakfi.org';">
-                    <img src="Source/References/logo3.png" alt="Logo 3" class="reference-logo" onclick="window.location.href='https://samsun.edu.tr/';">
-                    <img src="Source/References/baykar.png" alt="Logo 3" class="reference-logo" onclick="window.location.href='https://baykartech.com';">
-                    <img src="Source/References/logo5.png" alt="Logo 3" class="reference-logo" onclick="window.location.href='https://tubitak.gov.tr/tr';">
-                    <!-- Diğer logolar buraya eklenecek -->
-                </div>
-            </section>
-         </div>
-
-
-         <div id="section5">
-            <div class="baslik">
-                <h1> <span style="  font-size: 72px; margin-bottom: 20px; color: whitesmoke;font-family: 'Azonix-Regular';">Ikarus</span>'dan Haberdar Olun.</h1>
+          </article>
+          <article class="news-card wide" data-reveal data-tilt>
+            <figure><img src="Source/haberler/ikarus-yeni-uyeler.jpeg" alt="Yeni üyelerle tanışma toplantısı" loading="lazy"></figure>
+            <div>
+              <span class="badge">Topluluk</span>
+              <h3>Yeni Üyelerle Tanışma Etkinliği</h3>
+              <p>Geleneksel tanışma toplantımızı gerçekleştirdik. İKARUS ailesine katılan tüm yeni arkadaşlarımızla başarılı bir yıl diliyoruz.</p>
             </div>
-            
-            <div class="haber-icerik">
-                <div class="haber-left">
-                    <div class="haber haber-1">
-                        <h3> Yeni Üyeler İle Tanışma Etkinliği</h3>
-                        <p>İKARUS AR-GE ekibi olarak geleneksel tanışma toplantımızı gerçekleştirdik. İKARUS ailesine katılan tüm yeni arkadaşlarımızla beraber başarılı bir yıl olmasını temenni ediyoruz.</p>
-                    </div>
-                    <div class="haber haber-2">
-                        <h3>Türkiye Birincisi: İKARUS</h3>
-                        <p>İKARUS AR-GE olarak Teknofest Adana’da Türkiye’deki en iyi takımların bulunduğu Şampiyonlar Ligi’nde yer aldık.
-                        TÜBİTAK 2242 Üniversite Öğrencileri Araştırma Proje Yarışmaları Savunma, Uzay ve Havacılık kategorisinde kazandığımız birincilik ödülünü Sn. Cumhurbaşkanımızdan aldık. Şampiyonlar Ligi’nde verilen eğitimlere katıldık ve seminerlerde önemli adımlar attık.
-                        Bu başarı gelecekteki başarılarımızın göstergesidir. 
-                    </p>
-                    </div>
-                    <div class="haber haber-3">
-                        <h3> Airbus Yarışması İçin Portekiz </h3>
-                        <p>İkarus Ar-Ge Takımı olarak Portekiz’in Lizbon şehrinde düzenlenen Airbus Sloshing Roket Etkinliği’ne katılım sağlayarak takımımızı, üniversitemizi ve ülkemizi temsil ettik. Avrupa’daki havacılık temsilcileri ile ortak konsorsiyum oluşturulması üzerine bir çalıştay yapıp durum değerlendirmesi ve gelecek çalışmalar için planlama yaptık.
-                        </p>
-                    </div>
-                    <div class="haber haber-4">
-                        <h3>CubesatVision Exclusive Defence Workshop Etkinliği</h3>
-                        <p>İKARUS AR-GE olarak, CubeSat Vision tarafından düzenlenen ve uzay teknolojileri alanında önemli bir yer tutan "CubesatVision Exclusive Defence Workshop" etkinliğine davetli olarak katıldık.</p>
-                    </div>
-                    <div class="haber-bas">
-                        <button class="bas">Türünü Gör &#8594;</button>
-                    </div>
-                </div>
-        
-                <div class="haber-right">
-                    <!-- Instagram Embed buraya eklenecek -->
-                    <div class="instagram-embed">
-                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/ikarusuav" data-instgrm-version="12" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:undefinedpx;height:undefinedpx;max-height:100%; width:undefinedpx;"><div style="padding:16px;"> <a id="main_link" href="ikarusuav" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;"> View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/ikarusuav/" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Shared post</a> on <time style=" font-family:Arial,sans-serif; font-size:14px; line-height:17px;">Time</time></p></div></blockquote><script async src="https://www.instagram.com/embed.js"></script><div style="overflow: auto; position: absolute; height: 0pt; width: 0pt;"><a href="https://instaembedcode.com/">Instagram embed code generator</a></div><script type="text/javascript" src="https://instaembedcode.com/in.js"></script></div><style>.boxes3{height:175px;width:153px;} #n img{max-height:none!important;max-width:none!important;background:none!important} #inst i{max-height:none!important;max-width:none!important;background:none!important}</style></div>
-                    </div>
-                </div>
-
-
+          </article>
         </div>
+        <p class="more" data-reveal><a class="btn" href="https://www.instagram.com/ikarusuav/" target="_blank" rel="noopener">Instagram'da @ikarusuav <em>↗</em></a></p>
+      </div>
+    </section>
+
+    <section id="partners" class="section partners">
+      <p class="kicker center" data-reveal>04 / Referanslar</p>
+      <div class="logos" data-reveal>
+        <a href="https://www.roketsan.com.tr" target="_blank" rel="noopener"><img src="Source/References/logo1.png" alt="Roketsan"></a>
+        <a href="https://t3vakfi.org" target="_blank" rel="noopener"><img src="Source/References/logo2.png" alt="Türkiye Teknoloji Takımı"></a>
+        <a href="https://samsun.edu.tr/" target="_blank" rel="noopener"><img src="Source/References/logo3.png" alt="Samsun Üniversitesi"></a>
+        <a href="https://baykartech.com" target="_blank" rel="noopener"><img src="Source/References/baykar.png" alt="Baykar"></a>
+        <a href="https://tubitak.gov.tr/tr" target="_blank" rel="noopener"><img src="Source/References/logo5.png" alt="TÜBİTAK"></a>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="wrap contact-grid">
+        <div data-reveal>
+          <p class="kicker">05 / İletişim</p>
+          <h2>Sıradaki uçuşa <span class="grad">sen de katıl.</span></h2>
+          <p>Takıma katılmak, sponsor olmak ya da birlikte proje geliştirmek için bize yazın.</p>
+          <dl>
+            <dt>E-posta</dt><dd><a href="mailto:info@ikarusarge.com.tr">info@ikarusarge.com.tr</a></dd>
+            <dt>Adres</dt><dd>Samsun Üniversitesi Özdemir Bayraktar Havacılık ve Uzay Bilimleri Fakültesi, Samsun, Türkiye</dd>
+          </dl>
+        </div>
+        <form id="contact-form" data-reveal>
+          <label>Adınız<input name="name" required autocomplete="name"></label>
+          <label>E-posta<input type="email" name="email" required autocomplete="email"></label>
+          <label>Mesajınız<textarea name="message" rows="5" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Gönder <em>→</em></button>
+          <small>Gönder'e bastığınızda e-posta uygulamanız açılır.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-word wordmark">IKARUS</div>
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> İkarus Ar-Ge</span>
+      <a href="login.html">Üye Girişi</a>
+      <a href="https://www.instagram.com/ikarusuav/" target="_blank" rel="noopener">Instagram</a>
+      <span>Designed by Sorsu</span>
     </div>
-    <footer>
-        <div class="footer-left">
-            <div class="footer-header">
-              <img src="Source/Logo.png" alt="İkarus Ar-Ge Logo" class="footer-logo">
-              <h3>
-                <span style="font-size: 72px; margin-left: 10px; color: whitesmoke; font-family: 'Azonix-Regular';">IKARUS</span> Ar-Ge
-              </h3>
-            </div>
-            <div class="left-alt">
-            <p>info@ikarusarge.com.tr</p>
-            <p>Samsun Üniversitesi Özdemir Bayraktar Havacılık ve Uzay Bilimleri Fakültesi Samsun, Türkiye</p>
-            </div>
-            <p class="footer-credit">  <span style="font-size: 12px;  color: whitesmoke; font-family: 'Azonix-Regular';">Designed by Sorsu</span></p>
-          </div>
-        <div class="footer-right">
-          <form>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
-            <label for="message">Mesaj:</label>
-            <textarea id="message" name="message" required></textarea>
-            <button type="submit">Gönder</button>
-          </form>
-        </div>
-      </footer>
-</div>
-        <script type="module" src="main.js"></script> 
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-      <script src="./animateOnScroll.js"></script>
-      <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script> 
-      <script src="./app.js"></script>
+  </footer>
 
-    </body>
+  <script type="module" src="src/main.js"></script>
+</body>
 </html>
