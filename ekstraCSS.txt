@@ -1,0 +1,88 @@
+
+
+
+<section class="references">
+                <h2 class="references-title"></h2>
+                <div class="references-container">
+                    <!-- Logolar buraya gelecek -->
+                    <img src="Source/References/logo1.png" alt="Logo 1" class="reference-logo">
+                    <img src="Source/References/logo2.png" alt="Logo 2" class="reference-logo">
+                    <img src="Source/References/logo3.png" alt="Logo 3" class="reference-logo">
+                    <img src="Source/References/logo4.png" alt="Logo 3" class="reference-logo">
+                    <img src="Source/References/logo5.jpg" alt="Logo 3" class="reference-logo">
+                    <!-- Diğer logolar buraya eklenecek -->
+                </div>
+            </section>
+
+
+
+
+
+
+.references {
+  margin: auto;
+  border-radius: 85px;
+  padding: 15px 35px;
+  width: 85%;
+  height: 85vh; /* Yüksekliği ekranın yaklaşık 1/4'ü */
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center; /* Yatayda ortalama */
+  align-items: center; /* Dikeyde ortalama */
+  z-index: 5;
+  margin-top: 250px;
+  
+}
+.references::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url(https://cdn.prod.website-files.com/66c1eabc58c4c392a9fba788/66d09b0e75353e6ff54b232c_bg_card_team.avif),linear-gradient(#ffffff0d,#ffffff0d),linear-gradient(#000,#000);
+  background-position: 100% 100%,0 0,0 0;
+  background-repeat: no-repeat,repeat,repeat;
+  background-size: cover,auto,auto;
+  z-index: -1; /* İçeriğin arkasında kalmasını sağlar */
+}
+
+.references-title {
+  text-align: center;
+  padding: 10px;
+  background-color: transparent;
+  color: white;
+  font-weight: li;
+  margin: 0;
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1; /* Başlığın diğer içeriklerin üstünde görünmesi için */
+}
+
+.references-container {
+  display: flex;  
+  flex-wrap: nowrap;
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: rotate 16s linear infinite;
+  white-space: nowrap; /* Logoların tek satırda kalmasını sağlar */
+
+}
+
+.reference-logo {
+  width: 80px; /* Logo boyutu */
+  height: 80px;
+  margin: 0 50px; /* Logolar arasındaki boşluk */
+  padding-top: 100px;
+}
+
+/* Hover efekti için */
+.references-container.paused {
+  animation-play-state: paused;
+}
+

@@ -1,0 +1,88 @@
+/* Ekranın genel stili */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image:  url(Source/KTR_Roketarka.png);
+    background-position-y: -50px;
+    
+}
+
+/* Form kapsayıcısının stili */
+.form-container {
+    filter: blur(0.5);
+    background-color: rgba(0, 0, 0, 0.5); /* Transparan arka plan */
+    padding: 20px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Form başlığının stili */
+.form-container h2 {
+    margin-bottom: 20px;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-style: Bold;
+}
+
+/* Giriş ve kayıt formu stili */
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    padding: 0 50px;
+}
+
+/* Input alanlarının stili */
+.form-container input {
+    margin-bottom: 15px;
+    padding: 10px;
+    font-weight: 600;    
+    font-size: 16px;
+    color: aliceblue;
+    height: 25px;
+    text-align: center;    
+    background-color: transparent;
+    border-style: hidden;
+    font-family: "Poppins", sans-serif;
+    font-style: thin;    
+    border-bottom: solid 2px rgb(255, 255, 255);
+
+}
+
+/* Butonların stili */
+.form-container button {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;    
+    font-size: 16px;
+    background-color: black;
+    margin: 0 50px;
+    color: white;
+    height: 45px;
+    box-shadow: 
+            0 0 5px #666, /* Hafif gri dış parlama */
+            0 0 10px #666, /* Orta seviye gri parlama */
+            0 0 15px #000; /* Siyah geniş parlama */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.form-container .register-btn {
+    background-color: black;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    font-size: 800;   
+}
+
+/* Buton hover efektleri */
+.form-container button:hover {
+    background-color: #333;
+}
