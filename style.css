@@ -253,6 +253,14 @@ footer { position: relative; background: radial-gradient(90% 70% at 50% 0, rgba(
   .foot-grid > .foot-brand, .foot-grid > div:last-child { grid-column: 1 / -1; }
 }
 
+/* tablet ve dar pencere: menü logoya yapışmasın */
+@media (min-width: 761px) and (max-width: 1080px) {
+  .nav { gap: 24px; }
+  .brand { flex: none; }
+  .menu { gap: clamp(12px, 2vw, 26px); font-size: 12px; letter-spacing: .06em; white-space: nowrap; }
+  .menu-cta { padding: 8px 14px; }
+}
+
 @media (max-width: 760px) {
   .cards.areas { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); gap: 22px 16px; }
