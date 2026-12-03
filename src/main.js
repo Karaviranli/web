@@ -59,9 +59,35 @@ const setProgress = (p) => {
 
 const hud = $('.hud');
 const reticle = $('.reticle');
+const reticleText = $('span', reticle);
 const sections = $$('[data-state]');
 let world = null;
 let activeState = 'hero';
+
+/* görev bölümleri: bölüm içinde kaydırdıkça sahne ilerler */
+const missions = $$('[data-scrub]').map((el) => ({
+  el,
+  name: el.dataset.scrub,
+  bar: $('.scrub i', el),
+  steps: $$('.phases li', el),
+}));
+function updateMissions() {
+  const values = {};
+  missions.forEach((m) => {
+    const r = m.el.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    values[m.name] = p;
+    m.bar.style.transform = `scaleX(${p})`;
+    let active = 0;
+    m.steps.forEach((li, i) => { if (p >= +li.dataset.at) active = i; });
+    m.steps.forEach((li, i) => {
+      li.classList.toggle('on', i === active);
+      li.classList.toggle('done', i < active);
+    });
+    m.step = m.steps[active];
+  });
+  world.setProgress(values);
+}
 
 function updateBlend() {
   // ekran ortasına göre hangi iki bölüm arasındayız?
@@ -116,14 +142,20 @@ gsap.ticker.add(() => {
   lenis?.raf(now);
   if (!world) return;
   updateBlend();
-  const uavOnScreen = world.frame(now / 1000, dt);
+  updateMissions();
+  const locks = world.frame(now / 1000, dt);
 
-  const locked = activeState === 'combat' && innerWidth > 760;
+  const lock = locks[activeState];
+  const locked = !!lock?.on && innerWidth > 760;
   reticle.style.opacity = locked ? 1 : 0;
-  reticle.style.transform = `translate(${uavOnScreen.x}px, ${uavOnScreen.y}px) scale(${locked ? 1 : 1.8})`;
+  if (lock) reticle.style.transform = `translate(${lock.x}px, ${lock.y}px) scale(${locked ? 1 : 1.8})`;
+  const mission = missions.find((m) => m.name === activeState);
+  const text = mission?.step?.dataset.lock || 'HEDEF KİLİTLENDİ';
+  if (reticleText.textContent !== text) reticleText.textContent = text;
+  reticle.classList.toggle('ok', !!mission?.step?.hasAttribute('data-ok'));
   reticle.style.transition = 'opacity .4s, scale .4s';
 
-  hud.classList.toggle('off', !(activeState === 'hero' || activeState === 'combat'));
+  hud.classList.toggle('off', !(activeState === 'hero' || activeState === 'savasan'));
   hudClock += dt;
   if (hudClock > 0.18) {
     hudClock = 0;
@@ -148,10 +180,15 @@ if (!reducedMotion) {
   ScrollTrigger.batch('[data-reveal]', {
     start: 'top 90%',
     once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, stagger: 0.09, ease: 'power3.out', overwrite: true }),
+    // menüden uzağa atlanınca geride kalanlar sırayı tıkamasın
+    onEnter: (els) => {
+      const passed = els.filter((el) => el.getBoundingClientRect().bottom < 0);
+      const shown = els.filter((el) => !passed.includes(el));
+      gsap.set(passed, { opacity: 1, y: 0 });
+      gsap.to(shown, { opacity: 1, y: 0, duration: 1, stagger: 0.09, ease: 'power3.out', overwrite: true });
+    },
   });
   gsap.to('.hero-copy', { yPercent: -25, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '75% top', scrub: true } });
-  gsap.fromTo('.footer-word', { yPercent: 60 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 }
 
 /* kart eğimi ve ışık takibi */

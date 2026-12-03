@@ -32,8 +32,8 @@
     <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
     <nav class="menu">
       <a href="#about">Hakkımızda</a>
-      <a href="#projects">Projeler</a>
-      <a href="#news">Haberler</a>
+      <a href="#projects">Araçlar</a>
+      <a href="#news">Dönemler</a>
       <a href="#partners">Referanslar</a>
       <a href="#contact" class="menu-cta">Bize Ulaş</a>
     </nav>
@@ -50,11 +50,11 @@
   <main>
     <section id="hero" class="hero" data-state="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Samsun Üniversitesi · Havacılık ve AR-GE Takımı</p>
+        <p class="eyebrow">Samsun Üniversitesi · 2017’den beri gökyüzünde · Hedef 2027</p>
         <h1 class="hero-title" aria-label="IKARUS"><span>I</span><span>K</span><span>A</span><span>R</span><span>U</span><span>S</span></h1>
         <p class="lead">Havacılık ve teknoloji alanında yenilikçi projeler geliştirmek için bir araya gelen bir topluluk.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#projects">Projeleri Keşfet <em>→</em></a>
+          <a class="btn btn-primary" href="#projects">Araçları Keşfet <em>→</em></a>
           <a class="btn" href="#about">Biz Kimiz?</a>
         </div>
       </div>
@@ -62,60 +62,173 @@
     </section>
 
     <section id="about" class="section about" data-state="about">
-      <div class="wrap">
-        <div class="about-head" data-reveal>
-          <p class="kicker">01 / Biz Kimiz</p>
-          <h2>Gökyüzüne <span class="grad">birlikte</span> tasarlıyoruz.</h2>
-          <p>Teknoloji ve AR-GE alanında yenilikçi projeler geliştiriyoruz. Amacımız, havacılık ve teknoloji dünyasında önemli adımlar atarak yeni projeler üretmek ve paylaşmak.</p>
-          <p class="typed">İkarus <span id="typed">teknolojidir.</span></p>
-        </div>
-        <div class="cards">
-          <article class="card" data-reveal data-tilt><img src="Source/Icons/tech.png" alt=""><h3>Teknoloji</h3><p>Havacılıktaki güncel gelişmeleri takip ediyor, projelerimize taşıyoruz.</p></article>
-          <article class="card" data-reveal data-tilt><img src="Source/Icons/develop.png" alt=""><h3>Geliştirme</h3><p>Yazılım, elektronik ve mekanik tasarımı aynı masada buluşturuyoruz.</p></article>
-          <article class="card" data-reveal data-tilt><img src="Source/Icons/aktivite.png" alt=""><h3>Sosyallik</h3><p>Etkinlikler, tanışma toplantıları ve çalıştaylarla büyüyen bir aileyiz.</p></article>
-          <article class="card" data-reveal data-tilt><img src="Source/Icons/modem.png" alt=""><h3>Üretim</h3><p>Fikirleri atölyede prototipe, prototipi uçan sisteme dönüştürüyoruz.</p></article>
-          <article class="card" data-reveal data-tilt><img src="Source/Icons/security.png" alt=""><h3>Kalite</h3><p>Test ediyor, ölçüyor ve her denemeden öğrenerek iyileştiriyoruz.</p></article>
-          <article class="card" data-reveal data-tilt><img src="Source/Icons/trustfull.png" alt=""><h3>Güven</h3><p>Üniversitemizi yarışmalarda ve uluslararası etkinliklerde temsil ediyoruz.</p></article>
+    <div class="wrap">
+      <div class="about-head" data-reveal>
+        <p class="kicker">01 / Biz Kimiz</p>
+        <h2>Gökyüzüne <span class="grad">birlikte</span> tasarlıyoruz.</h2>
+        <p>Teknoloji ve Ar-Ge alanında yenilikçi projeler geliştirmek için bir araya gelmiş bir topluluğuz. Amacımız havacılık ve uzay dünyasında somut adımlar atmak, ürettiğimiz her işi paylaşmak ve arkamızdan gelenlere aktarmak.</p>
+        <p class="typed">İkarus <span id="typed">teknolojidir.</span></p>
+      </div>
+      <ul class="stats" data-reveal>
+        <li><b>10</b><span>yıllık serüven</span></li>
+        <li><b>4+</b><span>çalışma alanı</span></li>
+        <li><b>3</b><span>kıtada temsil</span></li>
+        <li><b>8</b><span>TEKNOFEST finali</span></li>
+      </ul>
+      <p class="stats-note" data-reveal>Portekiz, Azerbaycan ve Avustralya’da sahne aldık: üretim Samsun’da, sonuç uluslararası.</p>
+      <div class="cards areas">
+        <article class="card" data-reveal data-tilt><img src="./Source/Icons/tech.png" alt=""><h3>İnsansız Hava Araçları</h3><p>Sabit kanat platform tasarımı, kompozit üretim, aviyonik entegrasyonu ve uçuş testleri.</p></article>
+        <article class="card" data-reveal data-tilt><img src="./Source/Icons/develop.png" alt=""><h3>Roket ve Uzay Sistemleri</h3><p>Orta irtifa roketleri ve uzay sistemleri.</p></article>
+        <article class="card" data-reveal data-tilt><img src="./Source/Icons/trustfull.png" alt=""><h3>Uluslararası Yarışmalar</h3><p>IAC ve TEKNOFEST uluslararası kategorileri.</p></article>
+        <article class="card" data-reveal data-tilt><img src="./Source/Icons/aktivite.png" alt=""><h3>Topluluk Faaliyetleri</h3><p>Teknik geziler, eğitimler, söyleşiler ve sosyal etkinlikler.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <div id="projects">
+    <section id="t-savasan" class="project mission right" data-state="savasan27" data-scrub="savasan27">
+      <div class="mission-stick">
+        <div class="panel">
+          <p class="kicker">02 / Araçlar · 1 / 13</p>
+          <p class="year">2027 · Hedef</p>
+          <h2>Savaşan <span class="grad warm">İHA</span></h2>
+          <p class="desc">Yeni sezonda yine Talon gövde, bu kez yeni bir tasarımla. Kaydır: kilitlen, dal, QR’ı oku ve toparlan.</p>
+          <ol class="phases">
+            <li data-at="0" data-lock="HEDEF ARANIYOR">Devriye</li>
+            <li data-at="0.22" data-lock="DALIŞ HEDEFİ">Kilitlenme</li>
+            <li data-at="0.35" data-lock="KAMİKAZE DALIŞI">Kamikaze dalışı</li>
+            <li data-at="0.58" data-lock="QR OKUNDU" data-ok>QR okuma</li>
+            <li data-at="0.74">Toparlanma</li>
+          </ol>
+          <div class="scrub" aria-hidden="true"><i></i></div>
+          <p class="note">Temsili görev animasyonu</p>
         </div>
       </div>
     </section>
-
-    <div id="projects">
-      <section class="project" data-state="combat">
-        <div class="panel" data-reveal>
-          <p class="kicker">02 / Projeler · 1</p>
-          <h2>Savaşan <span class="grad">İHA</span></h2>
-          <p>Hedefi algılayan, takip eden ve kilitlenen otonom insansız hava aracı. Görüntü işleme, uçuş kontrol yazılımı ve yer istasyonu üzerine çalışıyoruz.</p>
-          <ul class="tags"><li>Görüntü İşleme</li><li>Otonom Uçuş</li><li>Yer İstasyonu</li></ul>
-        </div>
-      </section>
-      <section class="project right" data-state="wing">
-        <div class="panel" data-reveal>
-          <p class="kicker">02 / Projeler · 2</p>
-          <h2>Sabit Kanat <span class="grad">İHA</span></h2>
-          <p>Aerodinamik tasarımdan yapısal analize, üretimden uçuş denemelerine uzanan sabit kanatlı platform geliştirme çalışmaları.</p>
-          <ul class="tags"><li>Aerodinamik</li><li>Kompozit</li><li>Uçuş Testi</li></ul>
-        </div>
-      </section>
-      <section class="project" data-state="drone">
-        <div class="panel" data-reveal>
-          <p class="kicker">02 / Projeler · 3</p>
+    <section id="t-avci" class="project mission" data-state="avci" data-scrub="avci">
+      <div class="mission-stick">
+        <div class="panel">
+          <p class="kicker">02 / Araçlar · 2 / 13</p>
+          <p class="year">2027 · Hedef</p>
           <h2>Avcı <span class="grad">Drone</span></h2>
-          <p>Çevik döner kanatlı platformlarda hızlı tepki, hassas kontrol ve otonom görev yetenekleri geliştiriyoruz.</p>
-          <ul class="tags"><li>Döner Kanat</li><li>Kontrol</li><li>Gömülü Sistem</li></ul>
+          <p class="desc">Havadaki hedefi bulan, takip eden ve düşüren drone. Kaydır: turuncu Talon’u avla.</p>
+          <ol class="phases">
+            <li data-at="0" data-lock="HEDEF ARANIYOR">Tespit</li>
+            <li data-at="0.15" data-lock="TAKİPTE">Takip</li>
+            <li data-at="0.42" data-lock="ANGAJMAN">Angajman</li>
+            <li data-at="0.55" data-lock="VURULDU" data-ok>Vuruş</li>
+            <li data-at="0.72">Hedef düşürüldü</li>
+          </ol>
+          <div class="scrub" aria-hidden="true"><i></i></div>
+          <p class="note">Temsili görev animasyonu</p>
         </div>
-      </section>
-      <section class="project right" data-state="rocket">
-        <div class="panel" data-reveal>
-          <p class="kicker">02 / Projeler · 4</p>
-          <h2>İkarus <span class="grad warm">R-7</span></h2>
-          <p>Roket takımımız; gövde, aviyonik ve kurtarma sistemlerini kendi içinde tasarlayarak irtifayı hedefliyor.</p>
-          <ul class="tags"><li>İtki</li><li>Aviyonik</li><li>Kurtarma</li></ul>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
+    <section id="t-iha" class="project right" data-state="iha27">
+      <div class="panel" data-reveal>
+        <p class="kicker">02 / Araçlar · 3 / 13</p>
+        <p class="year">2027 · Hedef</p>
+        <h2>Sabit Kanat <span class="grad warm">İHA</span></h2>
+        <p>2027 için sabit kanat platformumuz: düz yüksek kanat, kısa gövde, ince karbon kuyruk bomu ve H kuyruk.</p>
+        <ul class="tags"><li>Sabit kanat</li><li>Karbon bom</li><li>H kuyruk</li></ul>
+      </div>
+    </section>
+    <section class="project" data-state="savasan">
+      <div class="panel" data-reveal>
+        <p class="kicker">02 / Araçlar · 4 / 13</p>
+        <p class="year">2026</p>
+        <h2>Savaşan <span class="grad warm">İHA</span></h2>
+        <p>TEKNOFEST 2026 Savaşan İHA Yarışması’nda finaldeydik ve yer istasyonu arayüzümüz ödülle döndü.</p>
+        <p class="award">★ En İyi Arayüz Yazılımı Ödülü</p>
+        <ul class="tags"><li>Talon gövde</li><li>Savaşan İHA finali</li><li>Yer istasyonu</li></ul>
+      </div>
+    </section>
+    <section class="project right" data-state="jet">
+      <div class="panel" data-reveal>
+        <p class="kicker">02 / Araçlar · 5 / 13</p>
+        <p class="year">2026</p>
+        <h2>Jet <span class="grad">Motor</span></h2>
+        <p>İtki tarafındaki çalışmamız: TEKNOFEST 2026 Jet Motor Yarışması’ndan ikincilikle döndük.</p>
+        <p class="award">★ Jet Motor Yarışması 2.’liği</p>
+        <ul class="tags"><li>İtki sistemi</li><li>TEKNOFEST 2026</li></ul>
+      </div>
+    </section>
+    <section class="project" data-state="gokce">
+      <div class="panel" data-reveal>
+        <p class="kicker">02 / Araçlar · 6 / 13</p>
+        <p class="year">2025</p>
+        <h2>Gök<span class="grad warm">çe</span></h2>
+        <p>TEKNOFEST 2025 Savaşan İHA ve Uluslararası İHA Yarışması finallerine uzanan sezonun platformlarından biri. Kanatlarında ay yıldız, kuyruğunda “Göklerdedir”.</p>
+        <ul class="tags"><li>Talon gövde</li><li>TEKNOFEST 2025</li><li>IAC Sydney yılı</li></ul>
+      </div>
+    </section>
+    <section class="project right" data-state="ansiz">
+      <div class="panel" data-reveal>
+        <p class="kicker">02 / Araçlar · 7 / 13</p>
+        <p class="year">2025</p>
+        <h2>An<span class="grad">sız</span></h2>
+        <p>2025 sezonunun ikinci platformu: dikdörtgen kanat, tek kuyruk bomu ve H kuyruk. İki ayrı görev profili, tek ekip.</p>
+        <ul class="tags"><li>Sabit kanat</li><li>TEKNOFEST 2025</li><li>Üç tekerlekli iniş takımı</li></ul>
+      </div>
+    </section>
+    <section class="project" data-state="rocket">
+      <div class="panel" data-reveal>
+        <p class="kicker">02 / Araçlar · 8 / 13</p>
+        <p class="year">2024 – 2025</p>
+        <h2>Orta İrtifa <span class="grad warm">Roket</span></h2>
+        <p>TEKNOFEST Orta İrtifa Roket Yarışması için iki yıl üst üste tasarım ve üretim yürüttük. Gövdeden kurtarma sistemine kadar her aşama takımın kendi işi.</p>
+        <ul class="tags"><li>Gövde üretimi</li><li>Kurtarma sistemi</li><li>TEKNOFEST</li></ul>
+      </div>
+    </section>
+    <section class="project right" data-state="baybars">
+      <div class="panel" data-reveal>
+        <p class="kicker">02 / Araçlar · 9 / 13</p>
+        <p class="year">2023</p>
+        <h2>Bay<span class="grad">bars</span></h2>
+        <p>TEKNOFEST 2023 Savaşan İHA ve Uluslararası İHA Yarışması finali. Uluslararası kategoride performansımız ödülle tescillendi.</p>
+        <p class="award">★ Uluslararası İHA Performans Ödülü</p>
+        <ul class="tags"><li>Savaşan İHA finali</li><li>Uluslararası İHA finali</li></ul>
+      </div>
+    </section>
+    <section class="project" data-state="twins">
+      <div class="panel" data-reveal>
+        <p class="kicker">02 / Araçlar · 10 / 13</p>
+        <p class="year">2022</p>
+        <h2>Cahit <span class="grad warm">&amp; Arf</span></h2>
+        <p>TEKNOFEST 2022 İnsansız Hava Araçları Yarışması finali. İki platformla aynı anda sahadaydık: takımın ilk çoklu üretim deneyimi.</p>
+        <ul class="tags"><li>İkiz platform</li><li>TEKNOFEST 2022</li></ul>
+      </div>
+    </section>
+    <section class="project right" data-state="arf">
+      <div class="panel" data-reveal>
+        <p class="kicker">02 / Araçlar · 11 / 13</p>
+        <p class="year">Kompozit Atölyesi</p>
+        <h2>A<span class="grad">RF</span></h2>
+        <p>Kompozit gövde çalışmalarımızın ilk ürünlerinden biri. Bugün hâlâ atölyemizde sergileniyor ve yeni gelen her ekibe ilk dersini veriyor.</p>
+        <ul class="tags"><li>Kompozit</li><li>Yapı çalışması</li></ul>
+      </div>
+    </section>
+    <section class="project" data-state="ventum">
+      <div class="panel" data-reveal>
+        <p class="kicker">02 / Araçlar · 12 / 13</p>
+        <p class="year">2018</p>
+        <h2>Ven<span class="grad warm">tum</span></h2>
+        <p>İlk yarışma platformumuz. TEKNOFEST 2018 İnsansız Hava Araçları Yarışması ile İKARUS’un saha serüveni başladı.</p>
+        <ul class="tags"><li>TEKNOFEST 2018</li><li>İHA finalisti</li></ul>
+      </div>
+    </section>
+    <section class="project right" data-state="haysec">
+      <div class="panel" data-reveal>
+        <p class="kicker">02 / Araçlar · 13 / 13</p>
+        <p class="year">2017</p>
+        <h2>Hay<span class="grad">sec</span></h2>
+        <p>Takımın kurulduğu yıl ürettiği ilk insansız hava aracı. İKARUS’un başlangıç noktası: ilk gövde, ilk sistem entegrasyonu, ilk uçuş.</p>
+        <ul class="tags"><li>İlk İHA</li><li>Kuruluş yılı</li></ul>
+      </div>
+    </section>
+  </div>
 
-    <div class="ticker" aria-hidden="true">
+  <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
         <span>HER ŞEY <b class="wordmark">IKARUS</b>'LA BAŞLAR ✦ </span><span>HER ŞEY <b class="wordmark">IKARUS</b>'LA BAŞLAR ✦ </span><span>HER ŞEY <b class="wordmark">IKARUS</b>'LA BAŞLAR ✦ </span><span>HER ŞEY <b class="wordmark">IKARUS</b>'LA BAŞLAR ✦ </span>
       </div>
@@ -124,10 +237,25 @@
     <section id="news" class="section news" data-state="cruise">
       <div class="wrap">
         <header data-reveal>
-          <p class="kicker">03 / Haberler</p>
+          <p class="kicker">03 / Dönemler</p>
           <h2><span class="grad">İkarus'tan</span> haberdar olun.</h2>
         </header>
-        <div class="news-grid">
+        <div class="years">
+        <article class="year-card" data-reveal><h3>2026</h3><ul><li>Savaşan İHA En İyi Arayüz Yazılımı Ödülü</li><li>Airbus Sloshing Rocket Avrupa 6.’lığı</li><li>TEKNOFEST Savaşan İHA finali</li><li>TEKNOFEST Jet Motor Yarışması 2.’liği</li><li>IAC 2026 Antalya</li><li>Turkish Technic ve TUSAŞ teknik gezileri</li></ul></article>
+        <article class="year-card" data-reveal><h3>2025</h3><ul><li>TEKNOFEST Savaşan İHA finali</li><li>TEKNOFEST Uluslararası İHA finali</li><li>IAC 2025 Sydney</li><li>Millî Teknoloji Hamlesi söyleşisi</li><li>Model Fabrika gezisi</li><li>Sahil etkinliği ve iftar buluşması</li></ul></article>
+        <article class="year-card" data-reveal><h3>2024</h3><ul><li>TÜBİTAK 2242 Savunma, Havacılık ve Uzay Türkiye 1.’liği</li><li>Airbus Sloshing Rocket Workshop, Lizbon</li><li>IAC Bakü</li><li>ESA 7 fazlı eğitim programı</li><li>TUSAŞ’a iki teknik gezi</li><li>IDEF, TAKEOFF ve CubesatVision Workshop</li></ul></article>
+      </div>
+      <p class="akademi" data-reveal><b>İKARUS Akademi</b> Takım içindeki bilgi birikimini yayına ve bildiriye dönüştüren çalışma kolumuz. 6 akademik çalışmamız T3 Vakfı IAC 2026 Genç Araştırmacı Destek Programı kapsamında desteklendi.</p>
+      <h3 class="sub" data-reveal>Haberler</h3>
+      <div class="news-grid">
+          <article class="news-card rank" data-reveal data-tilt>
+            <b class="rank-no" aria-hidden="true">2<small>.</small></b>
+            <div>
+              <span class="badge">İkincilik · 2026</span>
+              <h3>Jet Motor Yarışması’nda Türkiye 2.’si</h3>
+              <p>TEKNOFEST 2026 Jet Motor Yarışması’nda itki sistemi çalışmamızla ikincilik kazandık.</p>
+            </div>
+          </article>
           <article class="news-card feature" data-reveal data-tilt>
             <figure><img src="Source/haberler/ikarus-adana-teknofest.jpeg" alt="İkarus ekibi Teknofest Adana'da" loading="lazy"></figure>
             <div>
@@ -165,8 +293,21 @@
       </div>
     </section>
 
-    <section id="partners" class="section partners">
-      <p class="kicker center" data-reveal>04 / Referanslar</p>
+    <section id="why" class="section why">
+    <div class="wrap">
+      <p class="kicker center" data-reveal>04 / Neden İkarus</p>
+      <h2 class="center" data-reveal>Sıradaki yıl <span class="grad">seninle</span>.</h2>
+      <div class="cards areas">
+        <article class="card" data-reveal data-tilt><b class="num">01</b><h3>Gerçek Donanım</h3><p>Slayttan değil, tezgâhtan öğrenirsin. Kompozit kalıbı, aviyonik kart, roket gövdesi: hepsi elinin altında.</p></article>
+        <article class="card" data-reveal data-tilt><b class="num">02</b><h3>Uluslararası Sahne</h3><p>TEKNOFEST finalleri, Airbus yarışmaları ve IAC. Ürettiğin iş Türkiye ile sınırlı kalmaz.</p></article>
+        <article class="card" data-reveal data-tilt><b class="num">03</b><h3>Disiplinler Arası Ekip</h3><p>Makine, elektrik-elektronik, bilgisayar, malzeme, endüstri… Takım, bölümlerin kesiştiği yerde çalışır.</p></article>
+        <article class="card" data-reveal data-tilt><b class="num">04</b><h3>Aktarılan Bilgi</h3><p>Her dönem bir öncekinin üzerine kurulur. Öğrendiğini arkandan gelene bırakırsın.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="partners" class="section partners">
+      <p class="kicker center" data-reveal>05 / Referanslar</p>
       <div class="logos" data-reveal>
         <a href="https://www.roketsan.com.tr" target="_blank" rel="noopener"><img src="Source/References/logo1.png" alt="Roketsan"></a>
         <a href="https://t3vakfi.org" target="_blank" rel="noopener"><img src="Source/References/logo2.png" alt="Türkiye Teknoloji Takımı"></a>
@@ -179,7 +320,7 @@
     <section id="contact" class="section contact">
       <div class="wrap contact-grid">
         <div data-reveal>
-          <p class="kicker">05 / İletişim</p>
+          <p class="kicker">06 / İletişim</p>
           <h2>Sıradaki uçuşa <span class="grad">sen de katıl.</span></h2>
           <p>Takıma katılmak, sponsor olmak ya da birlikte proje geliştirmek için bize yazın.</p>
           <dl>
@@ -199,12 +340,47 @@
   </main>
 
   <footer>
-    <div class="footer-word wordmark">IKARUS</div>
-    <div class="wrap footer-row">
-      <span>© <span id="year"></span> İkarus Ar-Ge</span>
-      <a href="login.html">Üye Girişi</a>
-      <a href="https://www.instagram.com/ikarusuav/" target="_blank" rel="noopener">Instagram</a>
-      <span>Designed by Sorsu</span>
+    <div class="wrap">
+      <div class="foot-cta" data-reveal>
+        <div>
+          <p class="kicker">Hedef 2027</p>
+          <h2>Pist hazır. <span class="grad">Sıra sende.</span></h2>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Takıma Katıl <em>→</em></a>
+          <a class="btn" href="https://www.instagram.com/ikarusuav/" target="_blank" rel="noopener">@ikarusuav <em>↗</em></a>
+        </div>
+      </div>
+      <div class="runway" aria-hidden="true"><i></i></div>
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <img src="Source/Logo.png" alt="">
+          <span class="wordmark">IKARUS</span>
+          <p>Samsun Üniversitesi Havacılık ve AR-GE Takımı. 2017’den beri tasarlıyor, üretiyor, uçuruyoruz.</p>
+        </div>
+        <nav aria-label="Sayfa içi">
+          <h3>Sayfa</h3>
+          <a href="#about">Hakkımızda</a>
+          <a href="#projects">Araçlar</a>
+          <a href="#news">Dönemler</a>
+          <a href="#partners">Referanslar</a>
+        </nav>
+        <nav aria-label="2027 hedefleri">
+          <h3>2027 Hedefleri</h3>
+          <a href="#t-savasan">Savaşan İHA</a>
+          <a href="#t-avci">Avcı Drone</a>
+          <a href="#t-iha">Sabit Kanat İHA</a>
+        </nav>
+        <div>
+          <h3>İletişim</h3>
+          <a href="mailto:info@ikarusarge.com.tr">info@ikarusarge.com.tr</a>
+          <p>Özdemir Bayraktar Havacılık ve Uzay Bilimleri Fakültesi, Samsun</p>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>© <span id="year"></span> İkarus Ar-Ge</span>
+        <a href="#hero">Yukarı çık ↑</a>
+      </div>
     </div>
   </footer>
 

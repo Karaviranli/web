@@ -1,38 +1,41 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-
-const uavUrl = new URL('../assets/models/uav.glb', import.meta.url).href;
-const rocketUrl = new URL('../assets/models/rocket.glb', import.meta.url).href;
+import { buildVehicle } from './vehicles.js';
+import { radialTexture, diveMission, strikeMission } from './missions.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
+// Araçlar sayfadaki sırayla: yeniden eskiye.
+const ORDER = ['savasan27', 'avci', 'iha27', 'talon', 'jet', 'gokce', 'ansiz', 'rocket', 'baybars', 'twins', 'arf', 'ventum', 'haysec'];
+const ROCKETS = ['rocket'];
+const MISSIONS = { savasan27: diveMission, avci: strikeMission };
+
 // Her sayfa bölümü için sahnenin hedef görünümü.
 // shift: modelin ekranda yatayda kayacağı oran (+ sağ, - sol).
-const STATES = {
-  hero:   { cam: V(8.5, 2.2, 10.5), look: V(0, 0.2, 0),  shift: 0.17,  lift: 0.12, uav: 1, drone: 0, rocket: 0, wire: 0, dusk: 1.0 },
-  about:  { cam: V(-11, 5.5, 15),   look: V(0, 0, 0),    shift: 0.27,  lift: 0.2,  uav: 1, drone: 0, rocket: 0, wire: 0, dusk: 0.45 },
-  combat: { cam: V(11, 1.4, 5.5),   look: V(0, 0, 0),    shift: 0.2,   lift: 0,    uav: 1, drone: 0, rocket: 0, wire: 0, dusk: 0.75 },
-  wing:   { cam: V(0.6, 14, 4),     look: V(0, 0, 0),    shift: -0.2,  lift: 0,    uav: 1, drone: 0, rocket: 0, wire: 1, dusk: 0.05 },
-  drone:  { cam: V(6, 3.6, 8.5),    look: V(0, 0, 0),    shift: 0.2,   lift: 0,    uav: 0, drone: 1, rocket: 0, wire: 0, dusk: 0.55 },
-  rocket: { cam: V(2, -0.5, 15),    look: V(0, 0, 0),    shift: -0.2,  lift: 0,    uav: 0, drone: 0, rocket: 1, wire: 0, dusk: 0.9 },
-  cruise: { cam: V(-6, 4, 22),      look: V(0, 1, 0),    shift: 0.3,   lift: 0.25, uav: 1, drone: 0, rocket: 0, wire: 0, dusk: 0.25 },
-};
-const NUMERIC = ['shift', 'lift', 'uav', 'drone', 'rocket', 'wire', 'dusk'];
-
-function radialTexture(stops) {
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const g = c.getContext('2d');
-  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  stops.forEach(([o, col]) => grad.addColorStop(o, col));
-  g.fillStyle = grad;
-  g.fillRect(0, 0, 128, 128);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
+function state(vehicle, cam, shift, dusk, { look = V(0, 0, 0), lift = 0, wire = 0, order = ORDER.indexOf(vehicle) } = {}) {
+  const weights = Object.fromEntries(ORDER.map((n) => [n, n === vehicle ? 1 : 0]));
+  return { cam, look, shift, lift, wire, dusk, order, ...weights };
 }
+
+const STATES = {
+  hero:    state('talon',   V(8.5, 2.6, 10.5),  0.19, 1.0,  { look: V(0, 0.2, 0), lift: 0.1, order: -1 }),
+  about:   state('talon',   V(-11, 6, 15),      0.28, 0.45, { lift: 0.2, order: -1 }),
+  savasan27: state('savasan27', V(1.5, 2.2, 19), -0.2, 0.9),
+  avci:    state('avci',    V(3, 3, 19),        0.2,  0.6),
+  iha27:   state('iha27',   V(9, 6, 9),        -0.21, 0.3),
+  savasan: state('talon',   V(10, 4.2, 7.5),    0.2,  0.75),
+  jet:     state('jet',     V(5, 3.2, 13),     -0.21, 0.9),
+  gokce:   state('gokce',   V(4.5, 10.5, 7.5),  0.2,  0.4),
+  ansiz:   state('ansiz',   V(0.6, 15, 4),     -0.2,  0.05, { wire: 1 }),
+  rocket:  state('rocket',  V(2, 1, 15),        0.2,  0.75),
+  baybars: state('baybars', V(10, 3.4, 9),     -0.21, 0.55),
+  twins:   state('twins',   V(10, 5.5, 10),     0.21, 0.35),
+  arf:     state('arf',     V(6, 9, 9),        -0.2,  0.2),
+  ventum:  state('ventum',  V(-9, 7, 9.5),      0.2,  0.65),
+  haysec:  state('haysec',  V(5, 9.5, 8.5),    -0.2,  0.85),
+  cruise:  state('talon',   V(-6, 4, 22),       0.3,  0.25, { look: V(0, 1, 0), lift: 0.25, order: ORDER.length }),
+};
+const NUMERIC = ['shift', 'lift', 'wire', 'dusk', 'order', ...ORDER];
 
 function cloudTexture() {
   const c = document.createElement('canvas');
@@ -49,63 +52,6 @@ function cloudTexture() {
     g.fillRect(x - r, y - r, r * 2, r * 2);
   }
   return new THREE.CanvasTexture(c);
-}
-
-/** Modeli merkezler, en uzun kenarı `size` olacak şekilde ölçekler. */
-function normalize(object, size) {
-  object.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(object);
-  const dim = box.getSize(V(0, 0, 0));
-  const center = box.getCenter(V(0, 0, 0));
-  const scale = size / Math.max(dim.x, dim.y, dim.z);
-  object.position.sub(center);
-  const holder = new THREE.Group();
-  holder.add(object);
-  holder.scale.setScalar(scale);
-  return holder;
-}
-
-function buildDrone() {
-  const drone = new THREE.Group();
-  const shell = new THREE.MeshStandardMaterial({ color: 0x20283a, metalness: 0.75, roughness: 0.32 });
-  const trim = new THREE.MeshStandardMaterial({ color: 0xc9d3e8, metalness: 0.9, roughness: 0.25 });
-  const glow = new THREE.MeshBasicMaterial({ color: 0x58d6ff });
-  const red = new THREE.MeshBasicMaterial({ color: 0xff4f6d });
-  const add = (geo, mat, x = 0, y = 0, z = 0, parent = drone) => {
-    const m = new THREE.Mesh(geo, mat);
-    m.position.set(x, y, z);
-    parent.add(m);
-    return m;
-  };
-
-  add(new THREE.SphereGeometry(1, 32, 20), shell).scale.set(1.25, 0.42, 0.95);
-  add(new THREE.SphereGeometry(0.55, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), trim, 0, 0.3, 0).scale.y = 0.5;
-  add(new THREE.SphereGeometry(0.26, 20, 14), shell, 1.1, -0.38, 0);
-  add(new THREE.SphereGeometry(0.11, 14, 10), glow, 1.33, -0.38, 0);
-
-  const rotors = [];
-  [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([sx, sz]) => {
-    const x = sx * 2.05, z = sz * 2.05;
-    const arm = add(new THREE.CylinderGeometry(0.1, 0.14, 2.7, 10), shell, x / 2, 0, z / 2);
-    arm.quaternion.setFromUnitVectors(V(0, 1, 0), V(x, 0, z).normalize());
-    add(new THREE.CylinderGeometry(0.24, 0.28, 0.46, 20), trim, x, 0.08, z);
-    add(new THREE.SphereGeometry(0.075, 10, 8), sx > 0 ? glow : red, x, -0.24, z);
-    add(new THREE.TorusGeometry(1.18, 0.035, 8, 64), shell, x, 0.34, z).rotation.x = Math.PI / 2;
-
-    const rotor = new THREE.Group();
-    rotor.position.set(x, 0.36, z);
-    add(new THREE.BoxGeometry(2.12, 0.025, 0.15), trim, 0, 0, 0, rotor);
-    add(new THREE.CircleGeometry(1.08, 40), new THREE.MeshBasicMaterial({ color: 0x8fdcff, transparent: true, opacity: 0.09, side: THREE.DoubleSide, depthWrite: false }), 0, 0, 0, rotor).rotation.x = -Math.PI / 2;
-    drone.add(rotor);
-    rotors.push({ rotor, dir: sx * sz });
-  });
-
-  [-0.7, 0.7].forEach((z) => {
-    add(new THREE.CylinderGeometry(0.05, 0.05, 2, 8), trim, 0, -0.95, z).rotation.z = Math.PI / 2;
-    add(new THREE.CylinderGeometry(0.045, 0.045, 0.75, 8), trim, 0, -0.6, z * 0.85).rotation.x = -z * 0.3;
-  });
-
-  return { drone, rotors };
 }
 
 export function createScene(canvas, { onProgress, reducedMotion }) {
@@ -229,66 +175,63 @@ export function createScene(canvas, { onProgress, reducedMotion }) {
   streaks.frustumCulled = false;
   scene.add(streaks);
 
-  /* modeller */
-  const uavRig = new THREE.Group();
-  const droneRig = new THREE.Group();
-  const rocketRig = new THREE.Group();
-  scene.add(uavRig, droneRig, rocketRig);
-
-  const { drone, rotors } = buildDrone();
-  droneRig.add(drone);
-
-  const rocketBody = new THREE.Group();
-  rocketRig.add(rocketBody);
-
-  const solids = [];
+  /* modeller: her araç kendi taşıyıcısında */
   const wireMat = new THREE.MeshBasicMaterial({ color: 0x58d6ff, wireframe: true, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  const solids = [];
   const wires = [];
+  const vehicles = [];
 
-  const manager = new THREE.LoadingManager();
-  manager.onProgress = (_, done, total) => onProgress?.(done / total);
-  const loader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
-  const load = (url) => loader.loadAsync(url).then((g) => {
-    const lights = [];
-    g.scene.traverse((o) => o.isLight && lights.push(o));
-    lights.forEach((l) => l.removeFromParent());
-    return g.scene;
-  });
+  // plan görünümü (tel kafes) yalnızca Ansız için
+  function addBlueprint(object) {
+    const meshes = [];
+    object.traverse((o) => o.isMesh && !o.userData.noWire && meshes.push(o));
+    const materials = new Set(meshes.flatMap((m) => m.material));
+    materials.forEach((m) => solids.push({ material: m, opacity: m.opacity, transparent: m.transparent }));
+    meshes.forEach((m) => {
+      const w = new THREE.Mesh(m.geometry, wireMat);
+      w.visible = false;
+      w.userData.noWire = true;
+      m.add(w);
+      wires.push(w);
+    });
+  }
 
-  const ready = Promise.allSettled([
-    load(uavUrl).then((model) => {
-      const meshes = [];
-      model.traverse((o) => o.isMesh && meshes.push(o));
-      meshes.forEach((m) => {
-        m.material.side = THREE.DoubleSide;
-        solids.push(m.material);
-        const w = new THREE.Mesh(m.geometry, wireMat);
-        w.visible = false;
-        m.add(w);
-        wires.push(w);
-      });
-      const holder = normalize(model, 8.6);
-      holder.rotation.y = Math.PI; // modelin burnu -X'e bakıyor, uçuş yönü +X
-      uavRig.add(holder);
-    }),
-    load(rocketUrl).then((model) => {
-      rocketBody.add(normalize(model, 8.4));
-    }),
-  ]).then((results) => {
-    results.forEach((r) => r.status === 'rejected' && console.error('Model yüklenemedi:', r.reason));
-  });
+  async function build() {
+    for (const [index, name] of ORDER.entries()) {
+      try {
+        const parts = buildVehicle(name);
+        const rig = new THREE.Group();
+        const body = new THREE.Group();
+        const mission = MISSIONS[name]?.(parts);
+        body.add(mission ? mission.group : parts.object);
+        rig.add(body);
+        rig.visible = false;
+        scene.add(rig);
+        if (name === 'ansiz') addBlueprint(parts.object);
+        vehicles[index] = { ...parts, name, index, rig, body, mission, isRocket: ROCKETS.includes(name) };
+      } catch (error) {
+        console.error('Model oluşturulamadı:', name, error);
+      }
+      onProgress?.((index + 1) / ORDER.length);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+  }
+  const ready = build();
 
-  /* roket alevi */
+  /* roket alevi: o an öndeki rokete takılır */
   const flameTex = radialTexture([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(255,196,107,.85)'], [0.6, 'rgba(255,90,40,.25)'], [1, 'rgba(255,60,30,0)']]);
+  const fire = new THREE.Group();
+  fire.matrixAutoUpdate = false;
+  scene.add(fire);
   const flames = Array.from({ length: 90 }, (_, i) => {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     s.userData = { t: i / 90, a: Math.random() * Math.PI * 2, r: Math.random() };
-    rocketRig.add(s);
+    s.renderOrder = 2; // yarı saydam zemin alevin üstüne boyamasın
+    fire.add(s);
     return s;
   });
   const engineLight = new THREE.PointLight(0xff8a3c, 0, 30);
-  engineLight.position.y = -5;
-  rocketRig.add(engineLight);
+  fire.add(engineLight);
 
   /* durum karışımı */
   const current = { ...STATES.hero, cam: STATES.hero.cam.clone(), look: STATES.hero.look.clone() };
@@ -319,7 +262,18 @@ export function createScene(canvas, { onProgress, reducedMotion }) {
   addEventListener('resize', resize);
   resize();
 
+  // görev sahnelerinin kaydırma ilerlemesi
+  const progress = { savasan27: { now: 0, to: 0 }, avci: { now: 0, to: 0 } };
+  function setProgress(values) {
+    for (const name in values) if (progress[name]) progress[name].to = values[name];
+  }
+
   const screenPos = V(0, 0, 0);
+  // bir nesnenin ekrandaki yeri (hedef kilidi için)
+  function toScreen(object, on) {
+    object.getWorldPosition(screenPos).project(camera);
+    return { x: (screenPos.x * 0.5 + 0.5) * width, y: (-screenPos.y * 0.5 + 0.5) * height, on };
+  }
   let travel = 0;
 
   function frame(time, dt) {
@@ -365,54 +319,79 @@ export function createScene(canvas, { onProgress, reducedMotion }) {
     });
     streakGeo.attributes.position.needsUpdate = true;
 
-    // İHA (burnu +X yönünde)
-    const away = 1 - current.uav;
-    uavRig.visible = current.uav > 0.02;
+    // araçlar
     const calm = 1 - current.wire;
-    uavRig.position.set(away * away * 45, Math.sin(t * 1.3) * 0.22 * calm + away * 8, 0);
-    uavRig.rotation.set(
-      (Math.sin(t * 0.7) * 0.07 + smoothPointer.x * 0.16) * calm + away * 0.9,
-      Math.sin(t * 0.45) * 0.05 * calm,
-      (Math.sin(t * 0.9) * 0.03 - smoothPointer.y * 0.08) * calm,
-    );
-    wireMat.opacity = current.wire * 0.55;
+    let lead = null;
+    vehicles.forEach((v) => {
+      if (!v) return;
+      const w = current[v.name];
+      v.rig.visible = w > 0.02;
+      if (!v.rig.visible) return;
+      const away = 1 - w;
+      // sırada geçilen araç ileri/yukarı çıkar, sıradaki arkadan/aşağıdan gelir
+      // (açılıştaki Talon, order < 0 iken ileri doğru ayrılır)
+      const side = current.order > v.index || (v.name === 'talon' && current.order < 0) ? 1 : -1;
+      if (v.isRocket) {
+        v.rig.position.set(Math.sin(t * 31) * 0.018, side * away * away * 32 + 0.5 + Math.sin(t * 1.2) * 0.15, 0);
+        v.rig.rotation.set(0, smoothPointer.x * 0.2, -0.14);
+        v.body.rotation.y = t * 0.55;
+        if (!lead || w > current[lead.name]) lead = v;
+      } else {
+        const idle = v.mission ? 0.3 : 1; // görev sahnelerinde salınım az
+        v.rig.position.set(side * away * away * 48, Math.sin(t * 1.3 + v.index) * 0.2 * calm * idle + side * away * 7, 0);
+        v.rig.rotation.set(
+          (Math.sin(t * 0.7) * 0.07 + smoothPointer.x * 0.16) * calm * idle + side * away * 0.9,
+          Math.sin(t * 0.45) * 0.05 * calm * idle,
+          (Math.sin(t * 0.9) * 0.03 - smoothPointer.y * 0.08) * calm * idle,
+        );
+      }
+      if (v.mission) {
+        const g = progress[v.name];
+        g.now += (g.to - g.now) * (reducedMotion ? 1 : 1 - Math.exp(-dt * 7));
+        v.mission.update(g.now, t, move);
+      }
+      v.props.forEach((rotor) => { rotor.rotation.x += move * 34; });
+      v.exhaust?.forEach((f, i) => { f.scale.x = 1 + Math.sin(t * (23 + i * 9)) * 0.09; });
+    });
+
+    wireMat.opacity = current.wire * 0.5;
     wires.forEach((w) => { w.visible = current.wire > 0.01; });
-    solids.forEach((m) => {
-      const op = 1 - current.wire * 0.82;
-      if (m.transparent !== op < 0.99) { m.transparent = op < 0.99; m.needsUpdate = true; }
-      m.opacity = op;
+    solids.forEach((s) => {
+      const op = s.opacity * (1 - current.wire * 0.8);
+      const transparent = s.transparent || op < 0.99;
+      if (s.material.transparent !== transparent) { s.material.transparent = transparent; s.material.needsUpdate = true; }
+      s.material.opacity = op;
     });
 
-    // drone
-    droneRig.visible = current.drone > 0.02;
-    const dAway = 1 - current.drone;
-    droneRig.position.set(-dAway * 14, dAway * -22 + Math.sin(t * 1.8) * 0.28, 0);
-    droneRig.rotation.set(Math.sin(t * 1.1) * 0.08 + smoothPointer.y * 0.15, t * 0.35, Math.sin(t * 1.4) * 0.08 - smoothPointer.x * 0.2);
-    rotors.forEach(({ rotor, dir }) => { rotor.rotation.y += dir * move * 38; });
-
-    // roket
-    rocketRig.visible = current.rocket > 0.02;
-    const rAway = 1 - current.rocket;
-    rocketRig.position.set(Math.sin(t * 31) * 0.018, -rAway * rAway * 30 + 0.8 + Math.sin(t * 1.2) * 0.15, 0);
-    rocketRig.rotation.set(0, smoothPointer.x * 0.2, -0.14);
-    rocketBody.rotation.y = t * 0.8;
-    engineLight.intensity = current.rocket * (60 + Math.sin(t * 40) * 14);
-    flames.forEach((f) => {
-      const d = f.userData;
-      d.t = (d.t + move * 1.35) % 1;
-      const spread = 0.12 + d.t * d.t * 1.5;
-      f.position.set(Math.cos(d.a) * d.r * spread, -4.25 - d.t * 7, Math.sin(d.a) * d.r * spread);
-      f.scale.setScalar(0.55 + d.t * 2.3);
-      f.material.opacity = (1 - d.t) ** 1.6 * 0.75 * current.rocket;
-      f.material.color.setRGB(1, 1 - d.t * 0.45, 1 - d.t * 0.7);
-    });
+    fire.visible = !!lead;
+    if (lead) {
+      const power = current[lead.name];
+      lead.rig.updateMatrix();
+      fire.matrix.copy(lead.rig.matrix);
+      engineLight.position.y = lead.nozzle - 0.8;
+      engineLight.intensity = power * (60 + Math.sin(t * 40) * 14);
+      flames.forEach((f) => {
+        const d = f.userData;
+        d.t = (d.t + move * 1.35) % 1;
+        const spread = 0.12 + d.t * d.t * 1.5;
+        f.position.set(Math.cos(d.a) * d.r * spread, lead.nozzle - d.t * 7, Math.sin(d.a) * d.r * spread);
+        f.scale.setScalar(0.55 + d.t * 2.3);
+        f.material.opacity = (1 - d.t) ** 1.6 * 0.75 * power;
+        f.material.color.setRGB(1, 1 - d.t * 0.45, 1 - d.t * 0.7);
+      });
+    }
 
     camera.updateMatrixWorld();
     renderer.render(scene, camera);
 
-    screenPos.copy(uavRig.position).project(camera);
-    return { x: (screenPos.x * 0.5 + 0.5) * width, y: (-screenPos.y * 0.5 + 0.5) * height };
+    const locks = {};
+    const talon = vehicles[ORDER.indexOf('talon')];
+    if (talon) locks.savasan = toScreen(talon.rig, true);
+    vehicles.forEach((v) => {
+      if (v?.mission) locks[v.name] = toScreen(v.mission.lock, v.mission.lockOn(progress[v.name].now));
+    });
+    return locks;
   }
 
-  return { ready, frame, setBlend };
+  return { ready, frame, setBlend, setProgress };
 }
